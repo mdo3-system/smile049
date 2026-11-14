@@ -1081,34 +1081,68 @@ const fixedPages = [
           スマイチが手がけた木造自由設計ガレージ・倉庫の施工実績をご紹介します。既製品では収まらなかった狭小地・変形地、市街化調整区域での農機具倉庫、大空間ワークショップなど、多彩な建築実例をご覧いただけます。
         </p>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-          <article style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
-            <div style="display: inline-block; padding: 3px 8px; background: #e0f2fe; color: #0369a1; border-radius: 4px; font-size: 12px; font-weight: 700; margin-bottom: 8px;">Plan 01</div>
-            <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 10px;">大人の秘密基地【愛車・ホビーガレージ】</h3>
-            <p style="font-size: 13.5px; color: #475569; line-height: 1.7; margin: 0 0 12px;">埼玉県鶴ヶ島市。車1台＋大型バイク＋工具棚＋中二階ロフトスペース。木造ならではの温もりのある内装と、結露知らずの快適な室内空間を実現。</p>
-            <div style="font-size: 12px; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 8px;">構造: 在来木造軸組工法 ｜ 床面積: 約22㎡ ｜ 外壁: ガルバリウム鋼板角波</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 32px;">
+          <article style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.04); display: flex; flex-direction: column;">
+            <img src="/assets/construction/03/IMG_6408.jpg" alt="大人の秘密基地 ホビーバイクガレージ完成全景（埼玉県東松山市）" loading="lazy" width="600" height="400" style="width: 100%; height: 180px; object-fit: cover; display: block;" />
+            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
+              <div style="display: inline-block; padding: 3px 8px; background: #e0f2fe; color: #0369a1; border-radius: 4px; font-size: 12px; font-weight: 700; margin-bottom: 8px;">Plan 01 実績</div>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 10px;">大人の秘密基地【愛車・ホビーガレージ】</h3>
+              <p style="font-size: 13.5px; color: #475569; line-height: 1.7; margin: 0 0 12px; flex: 1;">埼玉県鶴ヶ島市。車1台＋大型バイク＋工具棚＋中二階ロフトスペース。木造ならではの温もりのある内装と、結露知らずの快適な室内空間を実現。</p>
+              <div style="font-size: 12px; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 8px; margin-bottom: 12px;">構造: 在来木造軸組工法 ｜ 床面積: 約22㎡ ｜ 外壁: ガルバリウム鋼板角波</div>
+              <a href="/plan-hobby/" style="font-size: 13px; font-weight: 700; color: #2d6a4f; text-decoration: none;">Plan 01 の詳細仕様を見る →</a>
+            </div>
           </article>
 
-          <article style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
-            <div style="display: inline-block; padding: 3px 8px; background: #fef3c7; color: #92400e; border-radius: 4px; font-size: 12px; font-weight: 700; margin-bottom: 8px;">Plan 02</div>
-            <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 10px;">隙間・変形地活用【特注ストッカー倉庫】</h3>
-            <p style="font-size: 13.5px; color: #475569; line-height: 1.7; margin: 0 0 12px;">埼玉県川越市。敷地境界15cmまで攻めた軒ゼロ特注設計。道路が斜めの台形敷地に合わせて外壁を斜めに配置し、デッドスペースをゼロに。</p>
-            <div style="font-size: 12px; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 8px;">構造: 軒ゼロ耐火木造 ｜ 床面積: 約17㎡ ｜ 外壁: 高耐候サイディング</div>
+          <article style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.04); display: flex; flex-direction: column;">
+            <img src="/assets/construction/04/kansei.jpg" alt="敷地境界15cm 変形地活用木造ストッカー倉庫完成全景（埼玉県鶴ヶ島市）" loading="lazy" width="600" height="400" style="width: 100%; height: 180px; object-fit: cover; display: block;" />
+            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
+              <div style="display: inline-block; padding: 3px 8px; background: #fef3c7; color: #92400e; border-radius: 4px; font-size: 12px; font-weight: 700; margin-bottom: 8px;">Plan 02 実績</div>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 10px;">隙間・変形地活用【特注ストッカー倉庫】</h3>
+              <p style="font-size: 13.5px; color: #475569; line-height: 1.7; margin: 0 0 12px; flex: 1;">埼玉県川越市。敷地境界15cmまで攻めた軒ゼロ特注設計。道路が斜めの台形敷地に合わせて外壁を斜めに配置し、デッドスペースをゼロに。</p>
+              <div style="font-size: 12px; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 8px; margin-bottom: 12px;">構造: 軒ゼロ耐火木造 ｜ 床面積: 約17㎡ ｜ 外壁: 高耐候サイディング</div>
+              <a href="/plan-storage/" style="font-size: 13px; font-weight: 700; color: #2d6a4f; text-decoration: none;">Plan 02 の詳細仕様を見る →</a>
+            </div>
           </article>
 
-          <article style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
-            <div style="display: inline-block; padding: 3px 8px; background: #dcfce7; color: #166534; border-radius: 4px; font-size: 12px; font-weight: 700; margin-bottom: 8px;">Plan 03</div>
-            <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 10px;">農機具大型格納庫【アグリシェッド】</h3>
-            <p style="font-size: 13.5px; color: #475569; line-height: 1.7; margin: 0 0 12px;">埼玉県坂戸市。市街化調整区域・農地転用（農地法4条・5条）許可取得。大型トラクター・コンバインの動線に合わせたW5.0m特注ワイドシャッター仕様。</p>
-            <div style="font-size: 12px; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 8px;">構造: 高耐力木造軸組 ｜ 床面積: 約60㎡ ｜ 許認可: 農業用倉庫建築許可</div>
+          <article style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.04); display: flex; flex-direction: column;">
+            <img src="/assets/construction/02/IMG_2560.jpg" alt="大型トラクター・農機具格納庫 アグリシェッド完成外観（埼玉県坂戸市）" loading="lazy" width="600" height="400" style="width: 100%; height: 180px; object-fit: cover; display: block;" />
+            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
+              <div style="display: inline-block; padding: 3px 8px; background: #dcfce7; color: #166534; border-radius: 4px; font-size: 12px; font-weight: 700; margin-bottom: 8px;">Plan 03 実績</div>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 10px;">農機具大型格納庫【アグリシェッド】</h3>
+              <p style="font-size: 13.5px; color: #475569; line-height: 1.7; margin: 0 0 12px; flex: 1;">埼玉県坂戸市。市街化調整区域・農地転用（農地法4条・5条）許可取得。大型トラクター・コンバインの動線に合わせたW5.0m特注ワイドシャッター仕様。</p>
+              <div style="font-size: 12px; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 8px; margin-bottom: 12px;">構造: 高耐力木造軸組 ｜ 床面積: 約60㎡ ｜ 許認可: 農業用倉庫建築許可</div>
+              <a href="/plan-agri/" style="font-size: 13px; font-weight: 700; color: #2d6a4f; text-decoration: none;">Plan 03 の詳細仕様を見る →</a>
+            </div>
           </article>
 
-          <article style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
-            <div style="display: inline-block; padding: 3px 8px; background: #fae8ff; color: #86198f; border-radius: 4px; font-size: 12px; font-weight: 700; margin-bottom: 8px;">Plan 04</div>
-            <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 10px;">BtoB無柱大空間【スマイチワークショップ】</h3>
-            <p style="font-size: 13.5px; color: #475569; line-height: 1.7; margin: 0 0 12px;">埼玉県東松山市。15m無柱木造トラス工法による配送デポ兼作業場。鉄骨造と比べて基礎工事費と固定資産税を大幅に圧縮し、事業融資を活用して建設。</p>
-            <div style="font-size: 12px; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 8px;">構造: 15m無柱木造トラス ｜ 床面積: 約120㎡ ｜ 用途: 事業用大型倉庫</div>
+          <article style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.04); display: flex; flex-direction: column;">
+            <img src="/assets/construction/01/IMG_1752.jpeg" alt="BtoB無柱大空間 15m木造トラスワークショップ外観（埼玉県東松山市）" loading="lazy" width="600" height="400" style="width: 100%; height: 180px; object-fit: cover; display: block;" />
+            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
+              <div style="display: inline-block; padding: 3px 8px; background: #fae8ff; color: #86198f; border-radius: 4px; font-size: 12px; font-weight: 700; margin-bottom: 8px;">Plan 04 実績</div>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 10px;">BtoB無柱大空間【スマイチワークショップ】</h3>
+              <p style="font-size: 13.5px; color: #475569; line-height: 1.7; margin: 0 0 12px; flex: 1;">埼玉県東松山市。15m無柱木造トラス工法による配送デポ兼作業場。鉄骨造と比べて基礎工事費と固定資産税を大幅に圧縮し、事業融資を活用して建設。</p>
+              <div style="font-size: 12px; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 8px; margin-bottom: 12px;">構造: 15m無柱木造トラス ｜ 床面積: 約120㎡ ｜ 用途: 事業用大型倉庫</div>
+              <a href="/plan-workshop/" style="font-size: 13px; font-weight: 700; color: #2d6a4f; text-decoration: none;">Plan 04 の詳細仕様を見る →</a>
+            </div>
           </article>
+        </div>
+
+        <!-- 施工事例ページからの回遊アクションリンク -->
+        <div style="background: #f8fafc; border: 1.5px solid #2d6a4f; border-radius: 12px; padding: 24px; text-align: center;">
+          <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin: 0 0 8px;">
+            あなたの敷地でも同じように建てられるか、3Dでシミュレーションしてみませんか？
+          </h3>
+          <p style="font-size: 14px; color: #475569; line-height: 1.6; margin: 0 0 16px;">
+            ミリ単位の寸法変更とリアルタイム自動積算。図面や土地写真からの無料代理作図も受付中。
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+            <a href="/simulator/" style="display: inline-block; background: #2d6a4f; color: #ffffff; padding: 10px 22px; border-radius: 6px; font-size: 14px; font-weight: 700; text-decoration: none;">
+              ▶ 無料3Dシミュレーターを起動
+            </a>
+            <a href="/contact/" style="display: inline-block; background: #ffffff; color: #2563eb; border: 1.5px solid #93c5fd; padding: 10px 22px; border-radius: 6px; font-size: 14px; font-weight: 700; text-decoration: none;">
+              ✉ 建築士に無料代理作図を依頼
+            </a>
+          </div>
         </div>
       </section>
     `
@@ -1252,18 +1286,25 @@ const fixedPages = [
     h1: 'Plan 01 大人の秘密基地【愛車・ホビーガレージ】',
     bodyContent: `
       <section style="margin-bottom: 32px;">
+        <div style="margin-bottom: 24px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+          <img src="/assets/construction/03/IMG_6408.jpg" alt="Plan 01 大人の秘密基地 木造ホビーバイクガレージ完成全景（東松山市）" loading="lazy" width="800" height="480" style="width: 100%; height: auto; max-height: 420px; object-fit: cover; display: block;" />
+        </div>
         <h2 style="font-size: 22px; font-weight: 700; color: #1e293b; border-left: 4px solid #2d6a4f; padding-left: 12px; margin-bottom: 16px;">
           愛車と工具、ロフト空間をひとつの木造ガレージに凝縮
         </h2>
         <p style="font-size: 15px; line-height: 1.85; color: #334155; margin-bottom: 20px;">
           規格品の鉄骨ガレージでは味わえない、木造軸組構法ならではの温もりと調湿性。冬場の冷え込みによる愛車の結露やサビを防ぎ、大切な車やバイク、アウトドアギアを最高の環境で保管できます。
         </p>
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; line-height: 1.8; font-size: 14px; color: #334155;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; line-height: 1.8; font-size: 14px; color: #334155; margin-bottom: 24px;">
           <strong>主な特徴:</strong><br>
           ・車1台＋大型バイク＋整備スペース＋壁面工具収納<br>
           ・中二階ロフトによる大容量タイヤ・パーツ保管<br>
           ・高耐力木造金物工法による耐震等級3相当設計<br>
           ・外壁ガルバリウム鋼板×内装OSB合板または現し梁仕上げ
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="/simulator/" style="display: inline-block; background: #2d6a4f; color: #ffffff; padding: 10px 22px; border-radius: 6px; font-size: 14px; font-weight: 700; text-decoration: none;">▶ このプランを3Dシミュレーターで描く</a>
+          <a href="/cases/" style="display: inline-block; background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px 22px; border-radius: 6px; font-size: 14px; font-weight: 700; text-decoration: none;">施工事例集を見る</a>
         </div>
       </section>
     `
@@ -1277,18 +1318,25 @@ const fixedPages = [
     h1: 'Plan 02 隙間・変形地活用【特注ストッカー倉庫】',
     bodyContent: `
       <section style="margin-bottom: 32px;">
+        <div style="margin-bottom: 24px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+          <img src="/assets/construction/04/kansei.jpg" alt="Plan 02 敷地境界15cm 隙間変形地活用特注ストッカー倉庫完成写真（鶴ヶ島市）" loading="lazy" width="800" height="480" style="width: 100%; height: auto; max-height: 420px; object-fit: cover; display: block;" />
+        </div>
         <h2 style="font-size: 22px; font-weight: 700; color: #1e293b; border-left: 4px solid #2d6a4f; padding-left: 12px; margin-bottom: 16px;">
           敷地境界15cm・斜め境界線にミリ単位でジャストフィット
         </h2>
         <p style="font-size: 15px; line-height: 1.85; color: #334155; margin-bottom: 20px;">
           大手物置メーカーのカタログを見て「あと30cm広げたい」「境界が斜めで三角形のデッドスペースができる」とお困りの方に最適。ミリ単位の自由設計と特注軒ゼロディテールにより、敷地を無駄なく100%使い切るストッカー倉庫を実現します。
         </p>
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; line-height: 1.8; font-size: 14px; color: #334155;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; line-height: 1.8; font-size: 14px; color: #334155; margin-bottom: 24px;">
           <strong>主な特徴:</strong><br>
           ・敷地境界15cmまで攻める「軒ゼロ・雨樋内蔵」設計<br>
           ・台形敷地や斜め道路に沿った偏芯・変形外壁施工<br>
           ・防火地域・準防火地域に準拠した耐火・延焼遮断仕様<br>
           ・10㎡超の確認申請および完了検査の自社一貫代行
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="/simulator/" style="display: inline-block; background: #2d6a4f; color: #ffffff; padding: 10px 22px; border-radius: 6px; font-size: 14px; font-weight: 700; text-decoration: none;">▶ このプランを3Dシミュレーターで描く</a>
+          <a href="/cases/" style="display: inline-block; background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px 22px; border-radius: 6px; font-size: 14px; font-weight: 700; text-decoration: none;">施工事例集を見る</a>
         </div>
       </section>
     `
@@ -1302,18 +1350,25 @@ const fixedPages = [
     h1: 'Plan 03 農機具・大型格納庫【アグリシェッド】',
     bodyContent: `
       <section style="margin-bottom: 32px;">
+        <div style="margin-bottom: 24px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+          <img src="/assets/construction/02/IMG_2560.jpg" alt="Plan 03 大型農機具格納庫 アグリシェッド完成外観写真（坂戸市）" loading="lazy" width="800" height="480" style="width: 100%; height: auto; max-height: 420px; object-fit: cover; display: block;" />
+        </div>
         <h2 style="font-size: 22px; font-weight: 700; color: #1e293b; border-left: 4px solid #2d6a4f; padding-left: 12px; margin-bottom: 16px;">
           大型トラクターの旋回動線と農地法・調整区域申請を完全攻略
         </h2>
         <p style="font-size: 15px; line-height: 1.85; color: #334155; margin-bottom: 20px;">
           大型トラクターやコンバイン、乾燥機、肥料・収穫資材を雨風や湿気から守る専用木造シェッド。他社では断られがちな青地・白地の農地転用手続きや、市街化調整区域での農業用施設建築許可を専任建築士がワンストップで代行します。
         </p>
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; line-height: 1.8; font-size: 14px; color: #334155;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; line-height: 1.8; font-size: 14px; color: #334155; margin-bottom: 24px;">
           <strong>主な特徴:</strong><br>
           ・大型農機具のスムーズな出入りを実現するW5.0m特注ワイドシャッター<br>
           ・重量車両の乗り入れに耐える補強ベタ基礎工法<br>
           ・農地法第4条・第5条転用申請、都市計画法第34条・43条許可代行<br>
           ・農業近代化資金等の公的融資・補助金申請サポート対応
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="/simulator/" style="display: inline-block; background: #2d6a4f; color: #ffffff; padding: 10px 22px; border-radius: 6px; font-size: 14px; font-weight: 700; text-decoration: none;">▶ このプランを3Dシミュレーターで描く</a>
+          <a href="/cases/" style="display: inline-block; background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px 22px; border-radius: 6px; font-size: 14px; font-weight: 700; text-decoration: none;">施工事例集を見る</a>
         </div>
       </section>
     `
@@ -1327,18 +1382,25 @@ const fixedPages = [
     h1: 'Plan 04 BtoB無柱大空間【スマイチワークショップ】',
     bodyContent: `
       <section style="margin-bottom: 32px;">
+        <div style="margin-bottom: 24px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+          <img src="/assets/construction/01/IMG_1752.jpeg" alt="Plan 04 BtoB無柱大空間 15m木造トラスワークショップ外観写真（東松山市）" loading="lazy" width="800" height="480" style="width: 100%; height: auto; max-height: 420px; object-fit: cover; display: block;" />
+        </div>
         <h2 style="font-size: 22px; font-weight: 700; color: #1e293b; border-left: 4px solid #2d6a4f; padding-left: 12px; margin-bottom: 16px;">
           15m無柱スパンの木造トラス。鉄骨造比で建設費・固定資産税を大幅削減
         </h2>
         <p style="font-size: 15px; line-height: 1.85; color: #334155; margin-bottom: 20px;">
           木造トラス構法（大スパン架構）を採用することで、室内に柱を一切立てずに最大15mの無柱大空間を実現。物流配送デポ、自動車整備ピット、木工・金属加工場、撮影スタジオなど、事業用大型スペースを鉄骨造よりも基礎工事費と工期を大幅に抑えて建設可能です。
         </p>
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; line-height: 1.8; font-size: 14px; color: #334155;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; line-height: 1.8; font-size: 14px; color: #334155; margin-bottom: 24px;">
           <strong>主な特徴:</strong><br>
           ・最大15mの無柱大空間（フォークリフトや大型車の自由な旋回動線）<br>
           ・鉄骨造に比べて建物の自重が軽く、地盤改良・基礎工事費用を削減<br>
           ・法定耐用年数22年による早期減価償却（法人節税効果）<br>
           ・日本政策金融公庫や民間銀行の事業計画書・融資支援サポート
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="/simulator/" style="display: inline-block; background: #2d6a4f; color: #ffffff; padding: 10px 22px; border-radius: 6px; font-size: 14px; font-weight: 700; text-decoration: none;">▶ このプランを3Dシミュレーターで描く</a>
+          <a href="/cases/" style="display: inline-block; background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px 22px; border-radius: 6px; font-size: 14px; font-weight: 700; text-decoration: none;">施工事例集を見る</a>
         </div>
       </section>
     `
@@ -1467,6 +1529,36 @@ ${assetIncludes}
 
         <!-- 本文 -->
         ${page.bodyContent}
+
+        <!-- サイト内主要ページ 相互内部リンクナビゲーション（リンクグラフ強化） -->
+        <nav aria-label="サイト内回遊リンク" style="margin-top: 36px; padding: 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
+          <div style="font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 10px; text-align: left;">
+            スマイチ 主要メニュー・コンテンツ一覧
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; align-items: center;">
+            <a href="/" style="color: #2d6a4f; text-decoration: none; font-weight: 600;">ホーム</a>
+            <span style="color: #cbd5e1;">|</span>
+            <a href="/simulator/" style="color: #2d6a4f; text-decoration: none; font-weight: 600;">3Dシミュレーター</a>
+            <span style="color: #cbd5e1;">|</span>
+            <a href="/cases/" style="color: #2d6a4f; text-decoration: none; font-weight: 600;">施工事例・実績</a>
+            <span style="color: #cbd5e1;">|</span>
+            <a href="/stories/" style="color: #2d6a4f; text-decoration: none; font-weight: 600;">お客様の声・コラム</a>
+            <span style="color: #cbd5e1;">|</span>
+            <a href="/company/" style="color: #2d6a4f; text-decoration: none; font-weight: 600;">会社概要・許認可</a>
+            <span style="color: #cbd5e1;">|</span>
+            <a href="/contact/" style="color: #2563eb; text-decoration: none; font-weight: 600;">無料代理作図・相談</a>
+            <span style="color: #cbd5e1;">|</span>
+            <a href="/plan-hobby/" style="color: #475569; text-decoration: none;">Plan 01 ホビー</a>
+            <span style="color: #cbd5e1;">|</span>
+            <a href="/plan-storage/" style="color: #475569; text-decoration: none;">Plan 02 変形地</a>
+            <span style="color: #cbd5e1;">|</span>
+            <a href="/plan-agri/" style="color: #475569; text-decoration: none;">Plan 03 農機具</a>
+            <span style="color: #cbd5e1;">|</span>
+            <a href="/plan-workshop/" style="color: #475569; text-decoration: none;">Plan 04 ワークショップ</a>
+            <span style="color: #cbd5e1;">|</span>
+            <a href="/saishin-dual-life-guide.html" style="color: #92400e; text-decoration: none; font-weight: 600;">特製ガイドブック</a>
+          </div>
+        </nav>
 
         <!-- 会社情報＆フッター -->
         <footer style="margin-top: 48px; padding-top: 24px; border-top: 1px solid #e2e8f0; font-size: 12.5px; color: #64748b; text-align: center; line-height: 1.8;">
