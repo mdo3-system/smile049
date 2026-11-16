@@ -1,0 +1,39 @@
+name: Monthly Subsidy Crawler & Auto Update
+
+on:
+  schedule:
+    # 毎月1日の午前3時（JST 12:00）に定期実行
+    - cron: '0 3 1 * *'
+  workflow_dispatch: # GitHub画面から手動実行も可能
+
+jobs:
+  crawl-and-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run Subsidy Crawler
+        run: node scripts/crawl-subsidies.js
+
+      - name: Build and Generate Static Subdomains
+        run: |
+          npm ci
+          npm run build
+
+      - name: Commit and Push Changes if Updated
+        run: |
+          git config --local user.email "bot@smile049.jp"
+          git config --local user.name "Smile049 Subsidy Crawler Bot"
+          git add src/data/subsidiesData.js dist/
+          if git diff --staged --quiet; then
+            echo "No changes detected in subsidy data."
+          else
+            git commit -m "chore(subsidy): automated monthly subsidy crawler update [skip ci]"
+            git push
+          fi

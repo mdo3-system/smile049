@@ -1,0 +1,85 @@
+{
+  "dimensions": {
+    "shapeType": "regular",
+    "skewOffset": 0,
+    "targetAngle": 90,
+    "cornerCutEnabled": false,
+    "cornerCutPos": "back-right",
+    "cornerCutWidth": 1500,
+    "cornerCutDepth": 1500,
+    "wFront": 3300,
+    "wBack": 3300,
+    "dLeft": 5300,
+    "dRight": 5300,
+    "eaveHeight": 2800,
+    "foundationHeight": 300,
+    "roofSlope": 1.5,
+    "slopeDirection": "front-to-back",
+    "ceilingType": "open"
+  },
+  "openings": [
+    {
+      "id": 1,
+      "wall": "front",
+      "type": "shutter",
+      "width": 2700,
+      "height": 2400,
+      "topHeightGL": 2450,
+      "clearanceLeft": 300,
+      "openRatio": 0
+    },
+    {
+      "id": 2,
+      "wall": "left",
+      "type": "door",
+      "width": 800,
+      "height": 2000,
+      "topHeightGL": 2100,
+      "clearanceLeft": 1000,
+      "openRatio": 0
+    }
+  ],
+  "shelfUnits": [],
+  "vehicles": [
+    {
+      "id": 1,
+      "type": "car_suv",
+      "posX": 0,
+      "posZ": -2000,
+      "rotDeg": 0,
+      "color": "#2563eb"
+    }
+  ],
+  "siteData": {
+    "siteParams": {
+      "roadWidth": 15.0,
+      "backWidth": 15.0,
+      "depthLeft": 12.0,
+      "depthRight": 12.0,
+      "skewAngle": 0,
+      "hasExistingBuilding": true,
+      "existingBuildingPos": "right",
+      "existingBuildingWidth": 9.7,
+      "existingBuildingDepth": 10.745,
+      "existingBuildingDist": 0.6,
+      "existingBuildingOffset": 0.6
+    },
+    "clearanceSettings": {
+      "roadClearance": 20,
+      "existingClearance": 60,
+      "boundaryMode": "limit30",
+      "adjacentClearance": 40
+    },
+    "fittedGarage": {
+      "widthFront": 3.3,
+      "widthBack": 3.3,
+      "depthLeft": 5.3,
+      "depthRight": 5.3,
+      "shapeType": "regular",
+      "skewOffset": 0
+    }
+  },
+  "groundType": "asphalt",
+  "skyType": "gradient",
+  "savedAt": "2026-10-15T09:30:00.000Z"
+}

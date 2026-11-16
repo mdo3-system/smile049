@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4000 -6950 8000 8900"><polygon points="-1750,100 1750,100 1750,-5400 -1750,-5400" fill="#f8fafc" stroke="#64748b" stroke-width="6"/>
+<polygon points="-1650,0 1650,0 1650,-5300 -1650,-5300" fill="none" stroke="#ef4444" stroke-width="6" stroke-dasharray="24,8,6,8"/>
+<rect x="-1702.5" y="-52.5" width="105" height="105" fill="#cbd5e1" stroke="#1e293b" stroke-width="4"/>
+<rect x="1597.5" y="-52.5" width="105" height="105" fill="#cbd5e1" stroke="#1e293b" stroke-width="4"/>
+<rect x="1597.5" y="-5352.5" width="105" height="105" fill="#cbd5e1" stroke="#1e293b" stroke-width="4"/>
+<rect x="-1702.5" y="-5352.5" width="105" height="105" fill="#cbd5e1" stroke="#1e293b" stroke-width="4"/>
+
+      <g transform="translate(0, -2650)">
+        <g transform="rotate(180)">
+          <line x1="0" y1="-250" x2="0" y2="250" stroke="#0284c7" stroke-width="12"/>
+          <polygon points="0,320 -70,220 70,220" fill="#0284c7"/>
+        </g>
+        <text x="0" y="-300" font-size="148.5" font-weight="bold" fill="#0284c7" text-anchor="middle">水流方向 (1.5寸勾配)</text>
+      </g>
+    
+<line x1="-1250" y1="0" x2="1250" y2="0" stroke="#ffffff" stroke-width="26"/>
+<line x1="-1250" y1="0" x2="1250" y2="0" stroke="#0f172a" stroke-width="16"/>
+
+        <g transform="translate(0, -2500) rotate(0)">
+          <rect x="-925" y="-2400" width="1850" height="4800" rx="60" fill="rgba(30, 41, 59, 0.15)" stroke="#0f172a" stroke-width="4"/>
+          <polygon points="0,-2320 -50,-2200 50,-2200" fill="#0f172a"/>
+          <text x="0" y="20" font-size="100" font-weight="bold" fill="#0f172a" text-anchor="middle">SUV</text>
+        </g>
+      
+<line x1="-1650" y1="650" x2="-1650" y2="0" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10,10"/>
+<line x1="1650" y1="650" x2="1650" y2="0" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10,10"/>
+<line x1="-1650" y1="650" x2="1650" y2="650" stroke="#0284c7" stroke-width="6"/>
+<line x1="-1650" y1="610" x2="-1650" y2="690" stroke="#0284c7" stroke-width="6"/>
+<line x1="1650" y1="610" x2="1650" y2="690" stroke="#0284c7" stroke-width="6"/>
+<rect x="-595.375" y="685" width="1190.75" height="171" fill="rgba(255, 255, 255, 0.96)" stroke="#0284c7" stroke-width="3" rx="10"/>
+<text x="0" y="770.5" fill="#0f172a" font-size="135" font-weight="bold" text-anchor="middle" dominant-baseline="central">正面 柱芯: 3300mm</text>
+<line x1="2400" y1="0" x2="1650" y2="0" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10,10"/>
+<line x1="2400" y1="-5300" x2="1650" y2="-5300" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10,10"/>
+<line x1="2400" y1="0" x2="2400" y2="-5300" stroke="#0284c7" stroke-width="6"/>
+<line x1="2360" y1="0" x2="2440" y2="0" stroke="#0284c7" stroke-width="6"/>
+<line x1="2360" y1="-5300" x2="2440" y2="-5300" stroke="#0284c7" stroke-width="6"/>
+<rect x="2435" y="-2735.5" width="1278.5" height="171" fill="rgba(255, 255, 255, 0.96)" stroke="#0284c7" stroke-width="3" rx="10"/>
+<text x="3074.25" y="-2650" fill="#0f172a" font-size="135" font-weight="bold" text-anchor="middle" dominant-baseline="central">右奥行 柱芯: 5300mm</text>
+<line x1="-1650" y1="-5950" x2="-1650" y2="-5300" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10,10"/>
+<line x1="1650" y1="-5950" x2="1650" y2="-5300" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10,10"/>
+<line x1="-1650" y1="-5950" x2="1650" y2="-5950" stroke="#0284c7" stroke-width="6"/>
+<line x1="-1650" y1="-5990" x2="-1650" y2="-5910" stroke="#0284c7" stroke-width="6"/>
+<line x1="1650" y1="-5990" x2="1650" y2="-5910" stroke="#0284c7" stroke-width="6"/>
+<rect x="-595.375" y="-6156" width="1190.75" height="171" fill="rgba(255, 255, 255, 0.96)" stroke="#0284c7" stroke-width="3" rx="10"/>
+<text x="0" y="-6070.5" fill="#0f172a" font-size="135" font-weight="bold" text-anchor="middle" dominant-baseline="central">背面 柱芯: 3300mm</text>
+<line x1="-2400" y1="0" x2="-1650" y2="0" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10,10"/>
+<line x1="-2400" y1="-5300" x2="-1650" y2="-5300" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10,10"/>
+<line x1="-2400" y1="0" x2="-2400" y2="-5300" stroke="#0284c7" stroke-width="6"/>
+<line x1="-2440" y1="0" x2="-2360" y2="0" stroke="#0284c7" stroke-width="6"/>
+<line x1="-2440" y1="-5300" x2="-2360" y2="-5300" stroke="#0284c7" stroke-width="6"/>
+<rect x="-3713.5" y="-2735.5" width="1278.5" height="171" fill="rgba(255, 255, 255, 0.96)" stroke="#0284c7" stroke-width="3" rx="10"/>
+<text x="-3074.25" y="-2650" fill="#0f172a" font-size="135" font-weight="bold" text-anchor="middle" dominant-baseline="central">左奥行 柱芯: 5300mm</text>
+<text x="0" y="-6550" font-size="175.5" font-weight="bold" fill="#0f172a" text-anchor="middle">ガレージ詳細平面図 (赤破線: 柱芯 / 外側線: 仕上ふかし+100mm / 縮尺 1/50 CAD相当)</text></svg>

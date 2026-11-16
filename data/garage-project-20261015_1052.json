@@ -1,0 +1,95 @@
+{
+  "dimensions": {
+    "shapeType": "trapezoid_right_angle_left",
+    "skewOffset": 40,
+    "targetAngle": 90,
+    "cornerCutEnabled": false,
+    "cornerCutPos": "back-right",
+    "cornerCutWidth": 1500,
+    "cornerCutDepth": 1500,
+    "wFront": 6000,
+    "wBack": 5720,
+    "dLeft": 5460,
+    "dRight": 5510,
+    "eaveHeight": 2800,
+    "foundationHeight": 300,
+    "roofSlope": 1.5,
+    "slopeDirection": "front-to-back",
+    "ceilingType": "open"
+  },
+  "openings": [
+    {
+      "id": 1,
+      "wall": "front",
+      "type": "shutter",
+      "width": 2700,
+      "height": 2400,
+      "topHeightGL": 2450,
+      "clearanceLeft": 300,
+      "openRatio": 0
+    },
+    {
+      "id": 2,
+      "wall": "right",
+      "type": "window",
+      "width": 1650,
+      "height": 900,
+      "topHeightGL": 2100,
+      "clearanceLeft": 1000,
+      "openRatio": 0
+    }
+  ],
+  "shelfUnits": [
+    {
+      "id": 1,
+      "wall": "back",
+      "width": 3600,
+      "depth": 600,
+      "clearanceLeft": 200,
+      "levels": [
+        450,
+        900,
+        1500
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "id": 1,
+      "type": "car_suv",
+      "posX": 0,
+      "posZ": -3000,
+      "rotDeg": 0,
+      "color": "#2563eb"
+    }
+  ],
+  "siteData": {
+    "siteParams": {
+      "roadWidth": 6.8,
+      "backWidth": 7.5,
+      "depthLeft": 10.5,
+      "depthRight": 11.2,
+      "skewAngle": 3.5,
+      "hasExistingBuilding": true,
+      "existingBuildingDist": 2,
+      "existingBuildingOffset": 0.6
+    },
+    "clearanceSettings": {
+      "roadClearance": 20,
+      "existingClearance": 60,
+      "boundaryMode": "limit30",
+      "adjacentClearance": 40
+    },
+    "fittedGarage": {
+      "widthFront": 6,
+      "widthBack": 5.72,
+      "depthLeft": 5.46,
+      "depthRight": 5.51,
+      "shapeType": "trapezoid_right_angle_left",
+      "skewOffset": 0.04
+    }
+  },
+  "groundType": "asphalt",
+  "skyType": "gradient",
+  "savedAt": "2026-10-15T01:52:25.649Z"
+}
