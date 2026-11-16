@@ -417,7 +417,7 @@ export const createParseRequest = ({ customerName, email, phone = '', planType, 
   saveChatRooms(rooms);
   setCurrentUserRoomId(roomId);
 
-  // サーバーへルームを即座に登録
+  // サーバーへルームを即座に登録（同一メールアドレスの既存ルームがあればサーバー側で統合）
   fetch('/api/chat-rooms.php', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -425,7 +425,23 @@ export const createParseRequest = ({ customerName, email, phone = '', planType, 
       action: 'create_or_update_room',
       room: newRoom
     })
-  }).catch(() => {});
+  })
+    .then(res => res.json())
+    .then(result => {
+      if (result && result.success && result.merged && result.room && result.roomId) {
+        const currentRooms = getChatRooms().filter(r => r.roomId !== roomId);
+        const existingIdx = currentRooms.findIndex(r => r.roomId === result.roomId);
+        if (existingIdx >= 0) {
+          currentRooms[existingIdx] = result.room;
+        } else {
+          currentRooms.unshift(result.room);
+        }
+        setCurrentUserRoomId(result.roomId);
+        saveChatRooms(currentRooms);
+        window.dispatchEvent(new CustomEvent('chat_room_merged', { detail: { roomId: result.roomId } }));
+      }
+    })
+    .catch(() => {});
 
   // 1.5秒後に自動的にAIフォトリアルパースをチャットおよび重要ドキュメントスロットに納品！
   setTimeout(() => {
@@ -483,12 +499,26 @@ export const createParseRequest = ({ customerName, email, phone = '', planType, 
 export const sendMessageToRoom = (roomId, { sender, text, attachments = [], modelData = null, isStaffModelProposal = false }) => {
   const rooms = getChatRooms();
   let room = rooms.find(r => r.roomId === roomId);
-  
+
   const now = new Date();
+  const nowMs = Date.now();
   const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
 
+  // 直近60秒以内の同一メッセージ連続送信ガード（連打・二重送信防止）
+  if (room && Array.isArray(room.messages) && room.messages.length > 0) {
+    const lastMsg = room.messages[room.messages.length - 1];
+    if (
+      lastMsg.sender === sender &&
+      (lastMsg.text || '').trim() === (text || '').trim() &&
+      (lastMsg.attachments?.length || 0) === attachments.length &&
+      Math.abs(nowMs - Number(lastMsg.id || 0)) < 60000
+    ) {
+      return lastMsg;
+    }
+  }
+
   const msg = {
-    id: Date.now(),
+    id: nowMs,
     sender, // 'customer' | 'staff'
     text,
     time: timeStr,
@@ -506,7 +536,7 @@ export const sendMessageToRoom = (roomId, { sender, text, attachments = [], mode
     saveChatRooms(rooms);
   }
 
-  // サーバーへ非同期送信
+  // サーバーへ非同期送信（社内メール通知もサーバー側 chat-rooms.php に一本化し二重送信を防止）
   fetch('/api/chat-rooms.php', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -538,24 +568,8 @@ export const sendMessageToRoom = (roomId, { sender, text, attachments = [], mode
     console.info('Server message sync fallback to local:', e.message);
   });
 
-  // お客さんからの発信であれば、社内メール（help, keiri, sato @t-smile.co.jp）へ即時通知
+  // お客さんに安心感を与える自動受付返信（1回目のみ）
   if (sender === 'customer' && room) {
-    let attachmentNames = '';
-    if (attachments && attachments.length > 0) {
-      attachmentNames = `\n【添付ファイル】: ` + attachments.map(a => a.name).join(', ');
-    }
-
-    sendChatNotificationEmail({
-      customerName: room.customerName || 'ゲスト様',
-      email: room.email || '未入力',
-      phone: room.phone || '未入力',
-      planType: room.planType || '自由設計ガレージ',
-      message: (text || '（添付ファイル送信）') + attachmentNames,
-      roomId: room.roomId,
-      source: 'Webチャット相談'
-    });
-
-    // お客さんに安心感を与える自動受付返信（1回目のみ）
     const customerMsgCount = room.messages.filter(m => m.sender === 'customer').length;
     if (customerMsgCount === 1) {
       setTimeout(() => {
@@ -582,7 +596,7 @@ export const sendMessageToRoom = (roomId, { sender, text, attachments = [], mode
   return msg;
 };
 
-// ユーザーのメール通知用メールアドレスの更新・登録
+// ユーザーのメール通知用メールアドレスの更新・登録（同一メールの既存ルームがあれば統合）
 export const updateRoomEmail = (roomId, email) => {
   const rooms = getChatRooms();
   const room = rooms.find(r => r.roomId === roomId);
@@ -599,7 +613,23 @@ export const updateRoomEmail = (roomId, email) => {
       roomId,
       email
     })
-  }).catch(() => {});
+  })
+    .then(res => res.json())
+    .then(result => {
+      if (result && result.success && result.mergedToRoomId && result.room) {
+        const currentRooms = getChatRooms().filter(r => r.roomId !== roomId);
+        const existingIdx = currentRooms.findIndex(r => r.roomId === result.mergedToRoomId);
+        if (existingIdx >= 0) {
+          currentRooms[existingIdx] = result.room;
+        } else {
+          currentRooms.unshift(result.room);
+        }
+        setCurrentUserRoomId(result.mergedToRoomId);
+        saveChatRooms(currentRooms);
+        window.dispatchEvent(new CustomEvent('chat_room_merged', { detail: { roomId: result.mergedToRoomId } }));
+      }
+    })
+    .catch(() => {});
 
   return true;
 };

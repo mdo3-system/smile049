@@ -277,17 +277,60 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
+        // roomId が一致しない場合でも、同一メールアドレスの既存ルームがあれば統合（名寄せ）
+        $mergedByEmail = false;
+        $newEmail = strtolower(trim($newRoom['email'] ?? ''));
+        if ($foundIndex < 0 && $newEmail !== '' && $newEmail !== '未入力') {
+            foreach ($rooms as $idx => $r) {
+                $rEmail = strtolower(trim($r['email'] ?? ''));
+                if ($rEmail !== '' && $rEmail === $newEmail) {
+                    $foundIndex = $idx;
+                    $mergedByEmail = true;
+                    break;
+                }
+            }
+        }
+
         if ($foundIndex >= 0) {
-            // 既存ルームの更新（メッセージはマージ）
             $existing = $rooms[$foundIndex];
-            $rooms[$foundIndex] = array_merge($existing, $newRoom);
+            if ($mergedByEmail) {
+                // 既存ルームへ新規メッセージと最新モデル情報を追記・統合
+                $existingMsgs = $existing['messages'] ?? [];
+                $incomingMsgs = $newRoom['messages'] ?? [];
+                foreach ($incomingMsgs as $im) {
+                    $existingMsgs[] = $im;
+                }
+                $rooms[$foundIndex]['messages'] = $existingMsgs;
+                if (!empty($newRoom['customerName']) && strpos($newRoom['customerName'], 'お客様（無料相談）') === false) {
+                    $rooms[$foundIndex]['customerName'] = $newRoom['customerName'];
+                }
+                if (!empty($newRoom['phone'])) {
+                    $rooms[$foundIndex]['phone'] = $newRoom['phone'];
+                }
+                if (!empty($newRoom['modelData'])) {
+                    $rooms[$foundIndex]['modelData'] = $newRoom['modelData'];
+                }
+                if (!empty($newRoom['planType'])) {
+                    $rooms[$foundIndex]['planType'] = $newRoom['planType'];
+                }
+            } else {
+                // 同一roomIdの更新
+                $rooms[$foundIndex] = array_merge($existing, $newRoom);
+            }
+            $resultRoomId = $rooms[$foundIndex]['roomId'];
         } else {
             // 新規ルームを先頭に追加
             array_unshift($rooms, $newRoom);
+            $resultRoomId = $newRoom['roomId'];
         }
 
         saveRoomsData($DATA_FILE, $rooms);
-        echo json_encode(['success' => true, 'roomId' => $newRoom['roomId']]);
+        echo json_encode([
+            'success' => true,
+            'roomId' => $resultRoomId,
+            'merged' => $mergedByEmail,
+            'room' => $rooms[$foundIndex >= 0 ? $foundIndex : 0]
+        ], JSON_UNESCAPED_UNICODE);
         exit;
     }
 
@@ -338,6 +381,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $now = date('H:i');
         $msgId = (int)(microtime(true) * 1000);
+
+        // 重複送信ガード（同一ルーム内で直近60秒以内に同じ送信者・同じ文面・同じ添付数の場合はスキップ）
+        $existingMessages = $rooms[$targetIndex]['messages'] ?? [];
+        if (!empty($existingMessages)) {
+            $lastMsg = end($existingMessages);
+            $lastId = (int)($lastMsg['id'] ?? 0);
+            $lastSender = $lastMsg['sender'] ?? '';
+            $lastText = trim($lastMsg['text'] ?? '');
+            $lastAttachCount = count($lastMsg['attachments'] ?? []);
+            if ($lastSender === $sender && $lastText === $text && $lastAttachCount === count($attachments) && ($msgId - $lastId) < 60000) {
+                echo json_encode([
+                    'success' => true,
+                    'duplicate' => true,
+                    'message' => $lastMsg,
+                    'room' => $rooms[$targetIndex]
+                ], JSON_UNESCAPED_UNICODE);
+                exit;
+            }
+        }
 
         $newMsg = [
             'id' => $msgId,
@@ -393,11 +455,57 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             echo json_encode(['success' => false, 'error' => 'roomId and email required']);
             exit;
         }
-        foreach ($rooms as &$r) {
+
+        $normalizedEmail = strtolower($email);
+        $currentIdx = -1;
+        $existingSameEmailIdx = -1;
+
+        foreach ($rooms as $idx => $r) {
             if ($r['roomId'] === $roomId) {
-                $r['email'] = $email;
-                break;
+                $currentIdx = $idx;
             }
+            $rEmail = strtolower(trim($r['email'] ?? ''));
+            if ($r['roomId'] !== $roomId && $rEmail !== '' && $rEmail === $normalizedEmail) {
+                if ($existingSameEmailIdx < 0) {
+                    $existingSameEmailIdx = $idx;
+                }
+            }
+        }
+
+        // 同一メールアドレスを持つ別ルームが既に存在する場合は統合（名寄せ）
+        if ($existingSameEmailIdx >= 0) {
+            $targetRoomId = $rooms[$existingSameEmailIdx]['roomId'];
+            if ($currentIdx >= 0) {
+                $currentMsgs = $rooms[$currentIdx]['messages'] ?? [];
+                foreach ($currentMsgs as $m) {
+                    // ゲスト初期挨拶以外のメッセージ（顧客・スタッフ等）を既存ルームへ引き継ぐ
+                    if (($m['sender'] ?? '') === 'customer' || ($m['sender'] ?? '') === 'system') {
+                        $rooms[$existingSameEmailIdx]['messages'][] = $m;
+                    }
+                }
+                // 統合元の重複ゲストルームを削除
+                array_splice($rooms, $currentIdx, 1);
+                // 削除後のインデックス再取得
+                foreach ($rooms as $idx => $r) {
+                    if ($r['roomId'] === $targetRoomId) {
+                        $existingSameEmailIdx = $idx;
+                        break;
+                    }
+                }
+            }
+            saveRoomsData($DATA_FILE, $rooms);
+            echo json_encode([
+                'success' => true,
+                'roomId' => $targetRoomId,
+                'mergedToRoomId' => $targetRoomId,
+                'email' => $email,
+                'room' => $rooms[$existingSameEmailIdx]
+            ], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+
+        if ($currentIdx >= 0) {
+            $rooms[$currentIdx]['email'] = $email;
         }
         saveRoomsData($DATA_FILE, $rooms);
         echo json_encode(['success' => true, 'roomId' => $roomId, 'email' => $email]);

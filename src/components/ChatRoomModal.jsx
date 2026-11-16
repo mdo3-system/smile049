@@ -18,6 +18,7 @@ export default function ChatRoomModal({ isOpen, onClose, initialRoomId, onOpenSi
   const [isEmailNotifyOpen, setIsEmailNotifyOpen] = useState(false);
   const [notifyEmailInput, setNotifyEmailInput] = useState('');
   const [isEmailSaved, setIsEmailSaved] = useState(false);
+  const [isSending, setIsSending] = useState(false);
   const messagesEndRef = useRef(null);
   const fileInputRef = useRef(null);
 
@@ -42,8 +43,18 @@ export default function ChatRoomModal({ isOpen, onClose, initialRoomId, onOpenSi
     const handleUpdate = () => {
       setRooms(getChatRooms());
     };
+    const handleMerged = (e) => {
+      if (e?.detail?.roomId) {
+        setRoomId(e.detail.roomId);
+      }
+      setRooms(getChatRooms());
+    };
     window.addEventListener('chat_rooms_updated', handleUpdate);
-    return () => window.removeEventListener('chat_rooms_updated', handleUpdate);
+    window.addEventListener('chat_room_merged', handleMerged);
+    return () => {
+      window.removeEventListener('chat_rooms_updated', handleUpdate);
+      window.removeEventListener('chat_room_merged', handleMerged);
+    };
   }, []);
 
   const currentRoom = rooms.find(r => r.roomId === roomId) || rooms[0];
@@ -77,8 +88,10 @@ export default function ChatRoomModal({ isOpen, onClose, initialRoomId, onOpenSi
 
   const handleSend = (e) => {
     e?.preventDefault();
+    if (isSending) return;
     if (!inputText.trim() && !selectedFile) return;
 
+    setIsSending(true);
     const attachments = [];
     if (selectedFile) {
       attachments.push({
@@ -97,6 +110,7 @@ export default function ChatRoomModal({ isOpen, onClose, initialRoomId, onOpenSi
 
     setInputText('');
     setSelectedFile(null);
+    setTimeout(() => setIsSending(false), 600);
   };
 
   const handleFileChange = (e) => {
@@ -464,6 +478,7 @@ export default function ChatRoomModal({ isOpen, onClose, initialRoomId, onOpenSi
                     boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
                     fontSize: 13.5,
                     lineHeight: 1.6,
+                    whiteSpace: 'pre-wrap',
                     wordBreak: 'break-word'
                   }}>
                     {msg.text}

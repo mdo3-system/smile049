@@ -3,7 +3,7 @@ import {
   Users, MessageSquare, Send, Paperclip, Sparkles, CheckCircle,
   ArrowUpRight, ArrowLeft, RefreshCw, Download, Database, ShieldCheck,
   ExternalLink, Calendar, Mail, FileText, Image as ImageIcon, Box,
-  Layers, Maximize2, X, Compass, ChevronRight, PenTool
+  Layers, Maximize2, X, Compass, ChevronRight, PenTool, Clock, RotateCcw
 } from 'lucide-react';
 import DocumentSlotPanel from '../components/DocumentSlotPanel';
 import StoryStudioPanel from '../components/StoryStudioPanel';
@@ -46,10 +46,50 @@ export default function StaffAdminPage({ setCurrentRoute, onLoadCustomerModel })
     }
   });
   const [replyText, setReplyText] = useState('');
+  const [confirmSendModalText, setConfirmSendModalText] = useState(null);
+  const [pendingSend, setPendingSend] = useState(null); // { roomId, customerName, text, secondsLeft }
+  const [isMobile, setIsMobile] = useState(() => (typeof window !== 'undefined' ? window.innerWidth <= 768 : false));
+  const [mobileView, setMobileView] = useState('list'); // 'list' | 'detail'
   const [isAiGenerating, setIsAiGenerating] = useState(false);
   const [previewImage, setPreviewImage] = useState(null);
   const [adminActiveTab, setAdminActiveTab] = useState('chat'); // 'chat' | 'documents'
   const fileInputRef = useRef(null);
+  const textareaRef = useRef(null);
+
+  // 画面幅によるスマホ判定（レスポンシブ）
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // チャット入力欄の高さ自動調整（初期約3〜4行相当84px、最大200pxまで自動拡張）
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    const nextHeight = Math.min(Math.max(el.scrollHeight, 84), 200);
+    el.style.height = `${nextHeight}px`;
+  }, [replyText, selectedRoomId, mobileView, adminActiveTab]);
+
+  // 30秒カウントダウン＆自動送信
+  useEffect(() => {
+    if (!pendingSend) return;
+    if (pendingSend.secondsLeft <= 0) {
+      sendMessageToRoom(pendingSend.roomId, {
+        sender: 'staff',
+        text: pendingSend.text
+      });
+      setPendingSend(null);
+      return;
+    }
+    const timer = setTimeout(() => {
+      setPendingSend((prev) => (prev ? { ...prev, secondsLeft: prev.secondsLeft - 1 } : null));
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [pendingSend]);
 
   const handleLogin = (e) => {
     e?.preventDefault();
@@ -223,13 +263,60 @@ export default function StaffAdminPage({ setCurrentRoute, onLoadCustomerModel })
   const handleSendReply = (e) => {
     e?.preventDefault();
     if (!replyText.trim() || !activeRoom) return;
+    if (pendingSend) {
+      alert('現在、送信待機中（取り消し可能）のメッセージがあります。完了または取り消し後に次のメッセージを入力してください。');
+      return;
+    }
+    setConfirmSendModalText(replyText);
+  };
 
-    sendMessageToRoom(activeRoom.roomId, {
-      sender: 'staff',
-      text: replyText
+  const confirmAndQueueSend = () => {
+    if (!confirmSendModalText || !activeRoom) return;
+    setPendingSend({
+      roomId: activeRoom.roomId,
+      customerName: activeRoom.customerName,
+      text: confirmSendModalText,
+      secondsLeft: 30
     });
     setReplyText('');
+    setConfirmSendModalText(null);
   };
+
+  const handleCancelPendingSend = () => {
+    if (!pendingSend) return;
+    setSelectedRoomId(pendingSend.roomId);
+    if (isMobile) setMobileView('detail');
+    setReplyText(pendingSend.text);
+    setPendingSend(null);
+    setTimeout(() => {
+      textareaRef.current?.focus();
+    }, 50);
+  };
+
+  const handleFlushPendingSendNow = () => {
+    if (!pendingSend) return;
+    sendMessageToRoom(pendingSend.roomId, {
+      sender: 'staff',
+      text: pendingSend.text
+    });
+    setPendingSend(null);
+  };
+
+  // 送信確認モーダル表示中の Enter / Escape キー制御
+  useEffect(() => {
+    if (confirmSendModalText === null) return;
+    const handleModalKeyDown = (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent?.isComposing) {
+        e.preventDefault();
+        confirmAndQueueSend();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        setConfirmSendModalText(null);
+      }
+    };
+    window.addEventListener('keydown', handleModalKeyDown);
+    return () => window.removeEventListener('keydown', handleModalKeyDown);
+  }, [confirmSendModalText, activeRoom]);
 
   // AIフォトリアルパース生成・送付アクション（Stable Diffusion / ControlNet 連携模倣）
   const handleSendAiRender = () => {
@@ -625,82 +712,13 @@ export default function StaffAdminPage({ setCurrentRoute, onLoadCustomerModel })
           maxWidth: 1300,
           width: '100%',
           margin: '0 auto',
-          padding: '20px',
+          padding: isMobile ? '10px' : '20px',
           display: 'grid',
-          gridTemplateColumns: '360px 1fr',
-          gap: 20
+          gridTemplateColumns: isMobile ? '1fr' : '360px 1fr',
+          gap: isMobile ? 12 : 20
         }}>
-          {/* 左: 依頼・顧客リスト */}
-          <div style={{
-            background: '#ffffff',
-            borderRadius: 12,
-            border: '1px solid #e2e8f0',
-            overflow: 'hidden',
-            display: 'flex',
-            flexDirection: 'column',
-            boxShadow: 'var(--shadow-sm)'
-          }}>
-            <div style={{
-              padding: '14px 18px',
-              borderBottom: '1px solid #e2e8f0',
-              background: '#f8fafc',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between'
-            }}>
-              <h3 style={{ fontSize: 14, color: '#1e293b', fontWeight: 700, margin: 0 }}>
-                パース依頼・問い合わせ一覧 ({rooms.length}件)
-              </h3>
-            </div>
-
-            <div style={{ flex: 1, overflowY: 'auto' }}>
-              {rooms.map((room) => {
-                const isSelected = room.roomId === selectedRoomId;
-                return (
-                  <div
-                    key={room.roomId}
-                    onClick={() => setSelectedRoomId(room.roomId)}
-                    style={{
-                      padding: '14px 18px',
-                      borderBottom: '1px solid #f1f5f9',
-                      background: isSelected ? 'var(--color-primary-soft)' : '#ffffff',
-                      borderLeft: isSelected ? '4px solid var(--color-primary)' : '4px solid transparent',
-                      cursor: 'pointer',
-                      transition: 'all 0.15s'
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-                      <span style={{ fontSize: 14, fontWeight: 700, color: '#1e293b' }}>
-                        {room.customerName}
-                      </span>
-                      <span style={{
-                        fontSize: 10.5,
-                        padding: '2px 8px',
-                        borderRadius: 12,
-                        fontWeight: 700,
-                        background: room.crmTransferred ? '#dcfce7' : '#e0f2fe',
-                        color: room.crmTransferred ? '#15803d' : '#0369a1'
-                      }}>
-                        {room.status}
-                      </span>
-                    </div>
-
-                    <div style={{ fontSize: 12, color: '#64748b', marginBottom: 6 }}>
-                      {room.planType}
-                    </div>
-
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11, color: '#94a3b8' }}>
-                      <span>{room.createdAt}</span>
-                      <span>{room.messages.length}件のやり取り</span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* 右: 個別チャット対応 ＆ アクションパネル */}
-          {activeRoom ? (
+          {/* 左: 依頼・顧客リスト（スマホ時は一覧ビューのみ表示） */}
+          {(!isMobile || mobileView === 'list') && (
             <div style={{
               background: '#ffffff',
               borderRadius: 12,
@@ -710,6 +728,115 @@ export default function StaffAdminPage({ setCurrentRoute, onLoadCustomerModel })
               flexDirection: 'column',
               boxShadow: 'var(--shadow-sm)'
             }}>
+              <div style={{
+                padding: '14px 18px',
+                borderBottom: '1px solid #e2e8f0',
+                background: '#f8fafc',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between'
+              }}>
+                <h3 style={{ fontSize: 14, color: '#1e293b', fontWeight: 700, margin: 0 }}>
+                  パース依頼・問い合わせ一覧 ({rooms.length}件)
+                </h3>
+              </div>
+
+              <div style={{ flex: 1, overflowY: 'auto' }}>
+                {rooms.map((room) => {
+                  const isSelected = room.roomId === selectedRoomId;
+                  return (
+                    <div
+                      key={room.roomId}
+                      onClick={() => {
+                        setSelectedRoomId(room.roomId);
+                        if (isMobile) setMobileView('detail');
+                      }}
+                      style={{
+                        padding: '14px 18px',
+                        borderBottom: '1px solid #f1f5f9',
+                        background: isSelected ? 'var(--color-primary-soft)' : '#ffffff',
+                        borderLeft: isSelected ? '4px solid var(--color-primary)' : '4px solid transparent',
+                        cursor: 'pointer',
+                        transition: 'all 0.15s'
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
+                        <span style={{ fontSize: 14, fontWeight: 700, color: '#1e293b' }}>
+                          {room.customerName}
+                        </span>
+                        <span style={{
+                          fontSize: 10.5,
+                          padding: '2px 8px',
+                          borderRadius: 12,
+                          fontWeight: 700,
+                          background: room.crmTransferred ? '#dcfce7' : '#e0f2fe',
+                          color: room.crmTransferred ? '#15803d' : '#0369a1'
+                        }}>
+                          {room.status}
+                        </span>
+                      </div>
+
+                      <div style={{ fontSize: 12, color: '#64748b', marginBottom: 6 }}>
+                        {room.planType}
+                      </div>
+
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11, color: '#94a3b8' }}>
+                        <span>{room.createdAt}</span>
+                        <span>{room.messages.length}件のやり取り</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* 右: 個別チャット対応 ＆ アクションパネル（スマホ時は詳細ビューのみ表示） */}
+          {(!isMobile || mobileView === 'detail') && (activeRoom ? (
+            <div style={{
+              background: '#ffffff',
+              borderRadius: 12,
+              border: '1px solid #e2e8f0',
+              overflow: 'hidden',
+              display: 'flex',
+              flexDirection: 'column',
+              boxShadow: 'var(--shadow-sm)'
+            }}>
+              {/* スマホ用「一覧へ戻る」ナビバー */}
+              {isMobile && (
+                <div style={{
+                  padding: '10px 14px',
+                  background: '#0f172a',
+                  color: '#ffffff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between'
+                }}>
+                  <button
+                    type="button"
+                    onClick={() => setMobileView('list')}
+                    style={{
+                      background: 'rgba(255,255,255,0.12)',
+                      color: '#ffffff',
+                      border: '1px solid rgba(255,255,255,0.2)',
+                      borderRadius: 6,
+                      padding: '6px 12px',
+                      fontSize: 12.5,
+                      fontWeight: 700,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    <ArrowLeft size={15} />
+                    <span>顧客一覧へ戻る</span>
+                  </button>
+                  <span style={{ fontSize: 12, color: '#cbd5e1', fontWeight: 600 }}>
+                    {activeRoom.customerName}
+                  </span>
+                </div>
+              )}
               {/* 顧客サマリー＆アクションバー */}
               <div style={{
                 padding: '16px 20px',
@@ -927,6 +1054,8 @@ export default function StaffAdminPage({ setCurrentRoute, onLoadCustomerModel })
                             border: isStaff ? 'none' : '1px solid #e2e8f0',
                             fontSize: 13.5,
                             lineHeight: 1.6,
+                            whiteSpace: 'pre-wrap',
+                            wordBreak: 'break-word',
                             boxShadow: 'var(--shadow-sm)'
                           }}>
                             {msg.text}
@@ -1015,37 +1144,141 @@ export default function StaffAdminPage({ setCurrentRoute, onLoadCustomerModel })
                     })}
                   </div>
 
-                  {/* 返信入力フォーム */}
+                  {/* 30秒送信待機（取り消し可能）バナー */}
+                  {pendingSend && (
+                    <div style={{
+                      padding: '12px 16px',
+                      background: '#fffbeb',
+                      borderTop: '1px solid #fcd34d',
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 10
+                    }}>
+                      <div style={{ flex: 1, minWidth: 200 }}>
+                        <div style={{ fontSize: 13, fontWeight: 800, color: '#92400e', display: 'flex', alignItems: 'center', gap: 6 }}>
+                          <Clock size={15} color="#d97706" />
+                          <span>
+                            {pendingSend.customerName} へ <strong>{pendingSend.secondsLeft}秒後</strong> に自動送信されます
+                          </span>
+                        </div>
+                        <div style={{
+                          marginTop: 4,
+                          fontSize: 12,
+                          color: '#78350f',
+                          background: 'rgba(255,255,255,0.75)',
+                          padding: '6px 10px',
+                          borderRadius: 6,
+                          border: '1px solid #fde68a',
+                          whiteSpace: 'pre-wrap',
+                          wordBreak: 'break-word',
+                          maxHeight: 80,
+                          overflowY: 'auto'
+                        }}>
+                          {pendingSend.text}
+                        </div>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                        <button
+                          type="button"
+                          onClick={handleCancelPendingSend}
+                          style={{
+                            padding: '8px 14px',
+                            borderRadius: 8,
+                            border: '1px solid #ef4444',
+                            background: '#fef2f2',
+                            color: '#b91c1c',
+                            fontWeight: 800,
+                            fontSize: 12.5,
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 5
+                          }}
+                        >
+                          <RotateCcw size={14} />
+                          <span>送信を取り消す</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleFlushPendingSendNow}
+                          style={{
+                            padding: '8px 12px',
+                            borderRadius: 8,
+                            border: '1px solid #16a34a',
+                            background: '#16a34a',
+                            color: '#ffffff',
+                            fontWeight: 700,
+                            fontSize: 12,
+                            cursor: 'pointer'
+                          }}
+                        >
+                          今すぐ送信
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* 返信入力フォーム（改行対応・自動高さ調整・Enterで確認モーダル） */}
                   <form onSubmit={handleSendReply} style={{
-                    padding: '14px 20px',
+                    padding: isMobile ? '12px' : '14px 20px',
                     borderTop: '1px solid #e2e8f0',
                     background: '#ffffff',
                     display: 'flex',
-                    gap: 10,
-                    alignItems: 'center'
+                    flexDirection: 'column',
+                    gap: 8
                   }}>
-                    <input
-                      type="text"
-                      placeholder={`${activeRoom.customerName} へ返信メッセージを入力...`}
-                      value={replyText}
-                      onChange={(e) => setReplyText(e.target.value)}
-                      style={{
-                        flex: 1,
-                        padding: '10px 14px',
-                        borderRadius: 8,
-                        border: '1px solid #cbd5e1',
-                        fontSize: 14,
-                        outline: 'none'
-                      }}
-                    />
-                    <button
-                      type="submit"
-                      className="btn-primary"
-                      style={{ padding: '10px 20px', fontSize: 14, borderRadius: 8 }}
-                    >
-                      <Send size={15} />
-                      <span>返信する</span>
-                    </button>
+                    <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
+                      <textarea
+                        ref={textareaRef}
+                        rows={3}
+                        placeholder={`${activeRoom.customerName} へ返信メッセージを入力...\n（Enterで確認モーダル ／ Shift+Enterで改行）`}
+                        value={replyText}
+                        onChange={(e) => setReplyText(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent?.isComposing) {
+                            e.preventDefault();
+                            handleSendReply();
+                          }
+                        }}
+                        style={{
+                          flex: 1,
+                          padding: '10px 14px',
+                          borderRadius: 8,
+                          border: '1px solid #cbd5e1',
+                          fontSize: 14,
+                          lineHeight: 1.5,
+                          outline: 'none',
+                          resize: 'none',
+                          minHeight: 84,
+                          maxHeight: 200,
+                          overflowY: 'auto',
+                          fontFamily: 'inherit',
+                          background: '#f8fafc'
+                        }}
+                      />
+                      <button
+                        type="submit"
+                        className="btn-primary"
+                        disabled={!replyText.trim() || Boolean(pendingSend)}
+                        style={{
+                          padding: '12px 18px',
+                          fontSize: 14,
+                          borderRadius: 8,
+                          opacity: (!replyText.trim() || Boolean(pendingSend)) ? 0.55 : 1,
+                          cursor: (!replyText.trim() || Boolean(pendingSend)) ? 'not-allowed' : 'pointer',
+                          whiteSpace: 'nowrap'
+                        }}
+                      >
+                        <Send size={15} />
+                        <span>送信確認</span>
+                      </button>
+                    </div>
+                    <div style={{ fontSize: 11, color: '#64748b', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
+                      <span>💡 Enterキーで確認モーダル表示 ／ Shift + Enter で改行できます</span>
+                      <span>確定後30秒間は送信取り消しが可能です</span>
+                    </div>
                   </form>
                 </>
               )}
@@ -1054,7 +1287,7 @@ export default function StaffAdminPage({ setCurrentRoute, onLoadCustomerModel })
             <div style={{ background: '#fff', borderRadius: 12, padding: 40, textAlign: 'center', color: '#94a3b8' }}>
               顧客を選択してください。
             </div>
-          )}
+          ))}
         </div>
       )}
 
@@ -1356,6 +1589,127 @@ export default function StaffAdminPage({ setCurrentRoute, onLoadCustomerModel })
                 >
                   <PenTool size={14} />
                   <span>3Dシミュレーターを開いて作成</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* チャット送信内容 確認モーダル */}
+      {confirmSendModalText !== null && activeRoom && (
+        <div
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            width: '100vw',
+            height: '100vh',
+            backgroundColor: 'rgba(15, 23, 42, 0.72)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1200,
+            padding: 16
+          }}
+          onClick={() => setConfirmSendModalText(null)}
+        >
+          <div
+            style={{
+              background: '#ffffff',
+              borderRadius: 16,
+              maxWidth: 540,
+              width: '100%',
+              overflow: 'hidden',
+              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.4)'
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{
+              background: '#0f172a',
+              color: '#ffffff',
+              padding: '14px 20px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between'
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Send size={18} color="#38bdf8" />
+                <h3 style={{ margin: 0, fontSize: 15.5, fontWeight: 800 }}>
+                  このチャットを送信してよろしいですか？
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setConfirmSendModalText(null)}
+                style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: 4 }}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div style={{ fontSize: 12.5, color: '#475569' }}>
+                送信先：<strong style={{ color: '#0f172a' }}>{activeRoom.customerName}</strong>
+              </div>
+
+              <div style={{
+                background: '#f8fafc',
+                border: '1px solid #cbd5e1',
+                borderRadius: 10,
+                padding: '14px 16px',
+                fontSize: 14,
+                lineHeight: 1.6,
+                color: '#1e293b',
+                whiteSpace: 'pre-wrap',
+                wordBreak: 'break-word',
+                maxHeight: 260,
+                overflowY: 'auto'
+              }}>
+                {confirmSendModalText}
+              </div>
+
+              <div style={{
+                fontSize: 12,
+                color: '#92400e',
+                background: '#fffbeb',
+                border: '1px solid #fde68a',
+                borderRadius: 8,
+                padding: '8px 12px'
+              }}>
+                ※「送信する」を押すと、<strong>30秒間の送信待機状態</strong>になります。30秒以内であればいつでも送信を取り消せます。
+              </div>
+
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 4 }}>
+                <button
+                  type="button"
+                  onClick={() => setConfirmSendModalText(null)}
+                  style={{
+                    padding: '10px 16px',
+                    borderRadius: 8,
+                    border: '1px solid #cbd5e1',
+                    background: '#ffffff',
+                    color: '#475569',
+                    fontWeight: 700,
+                    fontSize: 13.5,
+                    cursor: 'pointer'
+                  }}
+                >
+                  戻って修正 (Esc)
+                </button>
+                <button
+                  type="button"
+                  onClick={confirmAndQueueSend}
+                  className="btn-primary"
+                  style={{
+                    padding: '10px 20px',
+                    borderRadius: 8,
+                    fontSize: 13.5,
+                    fontWeight: 800
+                  }}
+                >
+                  <Send size={15} />
+                  <span>送信する (Enter)</span>
                 </button>
               </div>
             </div>

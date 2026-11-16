@@ -11,6 +11,7 @@ export default function ParseRequestModal({ isOpen, onClose, currentModelData, o
   const [planType, setPlanType] = useState('Plan 01: 愛車・ホビーガレージ');
   const [memo, setMemo] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [createdRoom, setCreatedRoom] = useState(null);
 
   useEffect(() => {
@@ -23,11 +24,13 @@ export default function ParseRequestModal({ isOpen, onClose, currentModelData, o
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
     if (!name || !email) {
       alert('お名前とメールアドレスをご入力ください。');
       return;
     }
 
+    setIsSubmitting(true);
     const room = createParseRequest({
       customerName: `${name} 様`,
       email,
@@ -45,6 +48,7 @@ export default function ParseRequestModal({ isOpen, onClose, currentModelData, o
 
     setCreatedRoom(room);
     setIsSubmitted(true);
+    setIsSubmitting(false);
   };
 
   const handleGoToChat = () => {
