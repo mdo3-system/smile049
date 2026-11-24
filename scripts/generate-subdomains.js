@@ -39,11 +39,11 @@ const subdomains = [
   {
     dir: 'lp',
     subdomain: 'lp.smile049.jp',
-    title: '【公式】再進の家｜鳩山町 2,180万円・HEAT20 G2・ほぼ光熱費0円の高性能再生住宅',
-    description: '練馬ICから車で約50分・埼玉県鳩山町。子供が独立した50代・60代・70代のご夫婦のための【2,180万円 フルスケルトン再生邸宅】。土地72坪・南西角地・Qセルズ大容量8.0kW太陽光発電（年間8,789kWh創エネ）・屋根遮熱銀次郎・タカラ高品位ホーロー設備。エアコン1台で家じゅう極暖の大人セカンドライフ。',
+    title: '【公式】再進の家｜鳩山町 2,480万円・HEAT20 G2・ほぼ光熱費0円の高性能再生住宅',
+    description: '練馬ICから車で約50分・埼玉県鳩山町。子供が独立した50代・60代・70代のご夫婦のための【2,480万円 フルスケルトン再生邸宅】。土地72坪・南西角地・Qセルズ大容量8.0kW太陽光発電（年間8,789kWh創エネ）・屋根遮熱銀次郎・タカラ高品位ホーロー設備。エアコン1台で家じゅう極暖の大人セカンドライフ。',
     keywords: '再進の家,鳩山町 リノベーション,鳩山ニュータウン 物件,50代 住み替え 埼玉,二拠点生活 関東,HEAT20 G2 リノベ,光熱費ゼロ住宅 埼玉,タカラスタンダード ホーロー',
     canonical: 'https://lp.smile049.jp/saishin/',
-    ogpTitle: '【公式】再進の家｜鳩山町 2,180万円・HEAT20 G2・ほぼ光熱費0円の高性能再生住宅',
+    ogpTitle: '【公式】再進の家｜鳩山町 2,480万円・HEAT20 G2・ほぼ光熱費0円の高性能再生住宅',
     ogpDesc: '子供が独立した50代〜70代からの住み替え・週末二拠点。新築以上の断熱性能（HEAT20 G2）とQセルズ太陽光8.0kWを搭載したフルスケルトン再生邸宅。',
     sitemapUrls: [
       { loc: 'https://lp.smile049.jp/', priority: '1.0', changefreq: 'daily' },
@@ -68,7 +68,7 @@ const subdomains = [
           },
           "offers": {
             "@type": "Offer",
-            "price": "21800000",
+            "price": "24800000",
             "priceCurrency": "JPY",
             "availability": "https://schema.org/InStock",
             "businessFunction": "https://schema.org/Sell"
@@ -100,10 +100,10 @@ const subdomains = [
             },
             {
               "@type": "Question",
-              "name": "仲介手数料約85万円が不要なのはなぜですか？",
+              "name": "仲介手数料約88万円が不要なのはなぜですか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "売主が施工者である株式会社 住ま居る直接のため、一般的な不動産売買で発生する仲介手数料（物件価格の3%＋6万円＋消費税＝約85万円）が一切かかりません。"
+                "text": "売主が施工者である株式会社 住ま居る直接のため、一般的な不動産売買で発生する仲介手数料（物件価格の3%＋6万円＋消費税＝約88万円）が一切かかりません。"
               }
             }
           ]
@@ -118,7 +118,7 @@ const subdomains = [
               50代・60代・70代からの住み替え ＆ 週末二拠点別邸
             </div>
             <h1 style="font-size: 28px; font-weight: 800; color: #ffffff; line-height: 1.4; margin: 0 0 16px;">
-              都心から約1時間。2,180万円で手に入る「維持費実質ゼロ」の極暖ヴィラ【再進の家】
+              都心から約1時間。2,480万円で手に入る「維持費実質ゼロ」の極暖ヴィラ【再進の家】
             </h1>
             <p style="font-size: 16px; color: #a8a29e; line-height: 1.8; margin: 0;">
               埼玉県比企郡鳩山町松栄 ｜ 土地広々72坪・南西角地 ｜ Qセルズ大容量8.0kW太陽光発電 ｜ HEAT20 G2超高断熱 ｜ フルスケルトン再生・配管新品
@@ -165,7 +165,7 @@ const subdomains = [
 
           <footer style="padding: 20px; background: #1c1917; border-radius: 12px; border: 1px solid #292524; text-align: center; font-size: 13px; color: #a8a29e;">
             <p style="margin: 0 0 6px;">
-              <strong>売主直接販売（仲介手数料 約85万円が不要）</strong> ｜ 株式会社 住ま居る
+              <strong>売主直接販売（仲介手数料 約88万円が不要）</strong> ｜ 株式会社 住ま居る
             </p>
             <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #292524; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; font-size: 12px;">
               <a href="https://smile049.jp/" style="color: #fbbf24; text-decoration: none;">【住ま居る公式】木造ガレージ・倉庫 スマイチ</a>
@@ -352,7 +352,7 @@ const subdomains = [
             <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #334155; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; font-size: 12px;">
               <a href="https://smile049.jp/" style="color: #fbbf24; text-decoration: none;">【住ま居る公式】木造ガレージ・倉庫 スマイチ</a>
               <span style="color: #64748b;">|</span>
-              <a href="https://lp.smile049.jp/saishin/" style="color: #f59e0b; text-decoration: none;">【再進の家】50代〜70代 鳩山町2,180万</a>
+              <a href="https://lp.smile049.jp/saishin/" style="color: #f59e0b; text-decoration: none;">【再進の家】50代〜70代 鳩山町2,480万</a>
               <span style="color: #64748b;">|</span>
               <a href="https://re.smile049.jp/" style="color: #34d399; text-decoration: none;">【スマイチリフォーム RE】戸建てフルリノベ</a>
             </div>
@@ -502,7 +502,7 @@ const subdomains = [
             <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #3f3f46; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; font-size: 12px;">
               <a href="https://smile049.jp/" style="color: #fbbf24; text-decoration: none;">【住ま居る公式】木造ガレージ・倉庫 スマイチ</a>
               <span style="color: #71717a;">|</span>
-              <a href="https://lp.smile049.jp/saishin/" style="color: #f59e0b; text-decoration: none;">【再進の家】50代〜70代 鳩山町2,180万</a>
+              <a href="https://lp.smile049.jp/saishin/" style="color: #f59e0b; text-decoration: none;">【再進の家】50代〜70代 鳩山町2,480万</a>
               <span style="color: #71717a;">|</span>
               <a href="https://eie.smile049.jp/" style="color: #38bdf8; text-decoration: none;">【EIE不動産】20代30代からの中古＋リノベ</a>
             </div>
@@ -977,7 +977,7 @@ ${assetIncludes}
               <div style="font-size: 11px; color: #64748b;">30代〜 / 敷地に合わせて描く自由設計</div>
             </a>
             <a href="https://lp.smile049.jp/saishin/" style="display: block; padding: 10px 12px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; text-decoration: none;">
-              <div style="font-weight: 700; font-size: 13px; color: #b45309;">再進の家（鳩山町2,180万）</div>
+              <div style="font-weight: 700; font-size: 13px; color: #b45309;">再進の家（鳩山町2,480万）</div>
               <div style="font-size: 11px; color: #92400e;">50代〜70代 / HEAT20 G2 / 光熱費実質ゼロ</div>
             </a>
             <a href="https://eie.smile049.jp/" style="display: block; padding: 10px 12px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; text-decoration: none;">

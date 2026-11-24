@@ -172,7 +172,7 @@ export default function SaishinLpPage({ onNavigate }) {
             <Sparkles className="w-4 h-4 text-amber-400" />
             <span>【都心から約1時間の週末別邸 ＆ 終の棲家】</span>
             <span className="hidden sm:inline text-stone-400">｜</span>
-            <span className="text-emerald-300 font-bold">軽井沢の1/3の価格（2,180万円）で毎週通えるプライベートヴィラ</span>
+            <span className="text-emerald-300 font-bold">軽井沢の1/3の価格（2,480万円）で毎週通えるプライベートヴィラ</span>
           </div>
 
           {/* メインコピー（二拠点・週末隠れ家 × 極暖の生活実感） */}
@@ -190,7 +190,7 @@ export default function SaishinLpPage({ onNavigate }) {
               別荘特有の「冬の極寒・水道管凍結・湿気・高額管理費」のストレスをすべてゼロにした、HEAT20 G2極暖の邸宅。
             </p>
             <p className="text-xs sm:text-base text-stone-200 font-normal leading-relaxed drop-shadow">
-              比企郡鳩山町 ｜ <span className="font-extrabold text-amber-300 underline underline-offset-4">2,180万円（税込・売主直売・土地72坪・仲介手数料0円）</span> ｜ 屋根遮熱「銀次郎」× APW430トリプル樹脂窓 ＆ Qセルズ8.0kW太陽光発電
+              比企郡鳩山町 ｜ <span className="font-extrabold text-amber-300 underline underline-offset-4">2,480万円（税込・売主直売・土地72坪・仲介手数料0円）</span> ｜ 屋根遮熱「銀次郎」× APW430トリプル樹脂窓 ＆ Qセルズ8.0kW太陽光発電
             </p>
           </div>
 
@@ -317,7 +317,7 @@ export default function SaishinLpPage({ onNavigate }) {
                 },
                 "offers": {
                   "@type": "Offer",
-                  "price": "21800000",
+                  "price": "24800000",
                   "priceCurrency": "JPY",
                   "priceValidUntil": "2027-12-31",
                   "availability": "https://schema.org/InStock",
@@ -603,7 +603,7 @@ export default function SaishinLpPage({ onNavigate }) {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-left max-w-3xl mx-auto">
               <div className="bg-stone-800/80 p-3 rounded-xl border border-stone-700">
                 <span className="text-amber-400 font-bold block mb-0.5">① お金の不安を解消</span>
-                <span className="text-stone-300 text-[11px]">2,180万で手元資金を守り、建物評価0で固定資産税激減</span>
+                <span className="text-stone-300 text-[11px]">2,480万で手元資金を守り、建物評価0で固定資産税激減</span>
               </div>
               <div className="bg-stone-800/80 p-3 rounded-xl border border-stone-700">
                 <span className="text-amber-400 font-bold block mb-0.5">② 寒さ・命の不安を解消</span>
@@ -641,7 +641,7 @@ export default function SaishinLpPage({ onNavigate }) {
 
           <div className="space-y-12">
             {/* -------------------------------------------------------------
-                ① 経済的な安心：2,180万円で実現する「ランニングコスト・ゼロ」の暮らし
+                ① 経済的な安心：2,480万円で実現する「ランニングコスト・ゼロ」の暮らし
             ------------------------------------------------------------- */}
             <div className="p-8 sm:p-10 rounded-3xl bg-white border border-stone-200/90 shadow-md text-stone-900">
               <div className="flex flex-col lg:flex-row gap-8 items-center">
@@ -655,7 +655,7 @@ export default function SaishinLpPage({ onNavigate }) {
                     新築の2/3の予算で手に入れる、一生「寒さとお金の不安」から解放される暮らし
                   </h3>
                   <p className="text-stone-700 text-sm sm:text-base leading-relaxed mb-6">
-                    初期費用を新築（約3,000万〜4,000万円）から<strong className="text-amber-800 font-bold">約820万〜1,800万円抑制</strong>。さらに真冬でも家中春の暖かさを保つHEAT20 G2クラスの超高断熱と、<strong className="text-amber-800 font-bold">Qセルズ太陽光8.0kW（年間8,789kWh創エネ）</strong>の自家消費により、毎月跳ね上がる電気代をほぼ相殺します。
+                    初期費用を新築（約3,000万〜4,000万円）から<strong className="text-amber-800 font-bold">約520万〜1,520万円抑制</strong>。さらに真冬でも家中春の暖かさを保つHEAT20 G2クラスの超高断熱と、<strong className="text-amber-800 font-bold">Qセルズ太陽光8.0kW（年間8,789kWh創エネ）</strong>の自家消費により、毎月跳ね上がる電気代をほぼ相殺します。
                   </p>
                   <p className="text-stone-600 text-xs sm:text-sm leading-relaxed mb-6">
                     「毎月の光熱費を気にしてエアコンを我慢する」生活は、今日でおしまいです。浮いた資金で、ご夫婦での温泉旅行やお孫さんへのプレゼントなど、心にゆとりのある余生が広がります。築25年超の良質な躯体を活かしているため、<strong className="text-emerald-700 font-bold">毎年の固定資産税も新築の数分の一</strong>で済みます。
@@ -664,11 +664,11 @@ export default function SaishinLpPage({ onNavigate }) {
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     <div className="p-3.5 rounded-xl bg-[#faf8f5] border border-stone-200">
                       <div className="text-stone-500 mb-1 font-medium">手元に残る老後資金</div>
-                      <div className="text-lg font-black text-amber-700">約 1,000 万円 ゆとり</div>
+                      <div className="text-lg font-black text-amber-700">約 720 万円 ゆとり</div>
                     </div>
                     <div className="p-3.5 rounded-xl bg-[#faf8f5] border border-stone-200">
                       <div className="text-stone-500 mb-1 font-medium">30年の生涯コスト差額</div>
-                      <div className="text-lg font-black text-emerald-700">約 1,820 万円 軽減</div>
+                      <div className="text-lg font-black text-emerald-700">約 1,520 万円 軽減</div>
                     </div>
                   </div>
                 </div>
@@ -687,26 +687,26 @@ export default function SaishinLpPage({ onNavigate }) {
                         <span className="text-stone-400 font-extrabold text-sm">約 4,200 万円</span>
                       </div>
                       <div className="w-full bg-stone-800 h-6 rounded-lg overflow-hidden flex">
-                        <div className="bg-stone-600 h-full w-[76%] flex items-center justify-end pr-2 text-[10px] font-bold text-white">本体 3,200万</div>
-                        <div className="bg-red-900 h-full w-[24%] flex items-center justify-center text-[10px] font-bold text-red-200">光熱費・税 1,000万</div>
+                        <div className="bg-stone-600 h-full flex items-center justify-end pr-2 text-[10px] font-bold text-white" style={{ width: '76%' }}>本体 3,200万</div>
+                        <div className="h-full flex items-center justify-center text-[10px] font-bold text-red-200" style={{ width: '24%', backgroundColor: '#7f1d1d' }}>光熱費・税 1,000万</div>
                       </div>
                     </div>
 
                     <div>
                       <div className="flex justify-between font-bold mb-1.5 text-amber-300">
-                        <span>再進の家（2,180万円＋ほぼ光熱費0円＋低額固定資産税）</span>
-                        <span className="text-amber-400 font-extrabold text-sm">約 2,380 万円</span>
+                        <span>再進の家（2,480万円＋ほぼ光熱費0円＋低額固定資産税）</span>
+                        <span className="text-amber-400 font-extrabold text-sm">約 2,680 万円</span>
                       </div>
                       <div className="w-full bg-stone-800 h-6 rounded-lg overflow-hidden flex">
-                        <div className="bg-amber-600 h-full w-[52%] flex items-center justify-end pr-2 text-[10px] font-bold text-stone-950">本体 2,180万</div>
-                        <div className="bg-emerald-800 h-full w-[5%] flex items-center justify-center text-[9px] font-bold text-white">200万</div>
+                        <div className="bg-amber-600 h-full flex items-center justify-end pr-2 text-[10px] font-bold text-stone-950" style={{ width: '59%' }}>本体 2,480万</div>
+                        <div className="h-full flex items-center justify-center px-1.5 text-[9px] font-bold text-white whitespace-nowrap" style={{ width: '5%', minWidth: '42px', backgroundColor: '#065f46' }}>200万</div>
                       </div>
                     </div>
                   </div>
 
                   <div className="mt-5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-center">
                     <p className="text-xs text-amber-300 font-bold">
-                      浮いた約 1,820 万円で、夫婦の老後生活に揺るぎない安心が手に入ります
+                      浮いた約 1,520 万円で、夫婦の老後生活に揺るぎない安心が手に入ります
                     </p>
                   </div>
                 </div>
@@ -865,7 +865,7 @@ export default function SaishinLpPage({ onNavigate }) {
                     <th className="p-4 sm:p-5 font-bold text-stone-600 w-1/4">比較項目</th>
                     <th className="p-4 sm:p-5 font-bold text-stone-600 w-1/3">近隣の新築建売住宅</th>
                     <th className="p-4 sm:p-5 font-extrabold text-amber-900 bg-amber-50/80 w-5/12 border-l border-amber-300">
-                      再進の家（2,180万フルリノベ）
+                      再進の家（2,480万フルリノベ）
                     </th>
                   </tr>
                 </thead>
@@ -874,8 +874,8 @@ export default function SaishinLpPage({ onNavigate }) {
                     <td className="p-4 sm:p-5 font-bold text-stone-900 bg-stone-50/80">購入価格（初期費用）</td>
                     <td className="p-4 sm:p-5 text-stone-600">3,000万円超〜3,500万円</td>
                     <td className="p-4 sm:p-5 font-bold text-amber-900 bg-amber-50/40 border-l border-amber-200">
-                      <div className="text-base sm:text-lg text-amber-700 font-black">2,180 万円（税込）</div>
-                      <div className="text-[11px] text-emerald-700 font-bold mt-0.5">約820万〜1,320万円を老後資金・趣味・旅行へ</div>
+                      <div className="text-base sm:text-lg text-amber-700 font-black">2,480 万円（税込）</div>
+                      <div className="text-[11px] text-emerald-700 font-bold mt-0.5">約520万〜1,020万円を老後資金・趣味・旅行へ</div>
                     </td>
                   </tr>
 
@@ -1558,7 +1558,7 @@ export default function SaishinLpPage({ onNavigate }) {
             <div className="flex flex-col sm:flex-row border-b border-stone-200 bg-amber-50/40">
               <span className="p-3.5 sm:p-4 bg-amber-100/60 font-bold text-amber-900 sm:w-48 sm:shrink-0 sm:border-r border-stone-200 flex items-center">価格</span>
               <div className="p-3.5 sm:p-4 text-amber-900 font-extrabold text-lg sm:text-xl flex-1 w-full flex items-baseline gap-2">
-                2,180 万円 <span className="text-xs font-normal text-stone-600">（税込 / 土地・建物総額）</span>
+                2,480 万円 <span className="text-xs font-normal text-stone-600">（税込 / 土地・建物総額）</span>
               </div>
             </div>
 
@@ -1634,7 +1634,7 @@ export default function SaishinLpPage({ onNavigate }) {
             <div className="flex flex-col sm:flex-row bg-emerald-50/50">
               <span className="p-3.5 sm:p-4 bg-emerald-100/60 font-bold text-emerald-900 sm:w-48 sm:shrink-0 sm:border-r border-stone-200 flex items-center">取引態様</span>
               <span className="p-3.5 sm:p-4 md:col-span-3 text-emerald-900 font-bold flex-1 w-full">
-                売主（※仲介手数料 約85万円不要 ｜ 自宅売却・買取査定ワンストップ対応）
+                売主（※仲介手数料 約88万円不要 ｜ 自宅売却・買取査定ワンストップ対応）
               </span>
             </div>
           </div>

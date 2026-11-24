@@ -253,7 +253,7 @@ export default function SaishinSpecPage({ onNavigate }) {
             OUTLINE
           </span>
           <h2 className="text-2xl font-black text-stone-900 mt-1 mb-6">
-            物件概要（2,180万円 税込 / 売主直売）
+            物件概要（2,480万円 税込 / 売主直売）
           </h2>
 
           <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden text-xs sm:text-sm">
@@ -264,7 +264,7 @@ export default function SaishinSpecPage({ onNavigate }) {
             <div className="flex flex-col sm:flex-row border-b border-stone-200 bg-amber-50/50">
               <span className="p-3.5 sm:p-4 bg-amber-100/70 font-bold text-amber-900 sm:w-48 sm:shrink-0 sm:border-r border-stone-200 flex items-center">販売価格</span>
               <div className="p-3.5 sm:p-4 text-amber-900 font-extrabold text-lg sm:text-xl flex-1 w-full flex items-baseline gap-2">
-                2,180 万円 <span className="text-xs font-normal text-stone-600">（税込 / 土地・建物総額）</span>
+                2,480 万円 <span className="text-xs font-normal text-stone-600">（税込 / 土地・建物総額）</span>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row border-b border-stone-200">
@@ -300,7 +300,7 @@ export default function SaishinSpecPage({ onNavigate }) {
             <div className="flex flex-col sm:flex-row bg-emerald-50/60">
               <span className="p-3.5 sm:p-4 bg-emerald-100/70 font-bold text-emerald-900 sm:w-48 sm:shrink-0 sm:border-r border-stone-200 flex items-center">取引態様</span>
               <span className="p-3.5 sm:p-4 text-emerald-900 font-bold flex-1 w-full">
-                売主（仲介手数料 約85万円が不要 ｜ ご自宅の売却・買取相談もワンストップ対応）
+                売主（仲介手数料 約88万円が不要 ｜ ご自宅の売却・買取相談もワンストップ対応）
               </span>
             </div>
           </div>

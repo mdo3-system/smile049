@@ -253,7 +253,7 @@ export default function Footer({ setCurrentRoute }) {
                   <span style={{ fontSize: 10, background: '#b45309', color: '#fff', padding: '2px 6px', borderRadius: 4 }}>50代〜70代</span>
                 </div>
                 <div style={{ fontSize: 11.5, color: '#d6d3d1', lineHeight: 1.5 }}>
-                  埼玉県鳩山町 2,180万円。HEAT20 G2・太陽光8.0kW・光熱費実質ゼロの大人二拠点＆住み替え。
+                  埼玉県鳩山町 2,480万円。HEAT20 G2・太陽光8.0kW・光熱費実質ゼロの大人二拠点＆住み替え。
                 </div>
               </a>
 

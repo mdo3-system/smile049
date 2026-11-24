@@ -1676,7 +1676,7 @@ export default function TopPage({ setCurrentRoute }) {
                   【再進の家】鳩山ニュータウン
                 </h3>
                 <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.65, marginBottom: 16 }}>
-                  HEAT20 G2断熱・フルリノベ2,180万円。生活熱と陽光で冬暖かく、光熱費ほぼ0円。50〜60代のご夫婦に贈る終の住処。
+                  HEAT20 G2断熱・フルリノベ2,480万円。生活熱と陽光で冬暖かく、光熱費ほぼ0円。50〜60代のご夫婦に贈る終の住処。
                 </p>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 12, borderTop: '1px solid rgba(255, 255, 255, 0.1)' }}>
