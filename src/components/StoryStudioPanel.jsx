@@ -7,6 +7,7 @@ import {
   Search, Zap, Tag, FileText, MessageSquare, Mic, Volume2, Info, Lightbulb, Plus, Eye
 } from 'lucide-react';
 import { InstagramIcon, YoutubeIcon, NoteIcon, XIcon } from './SnsIcons';
+import NoteEngagementGuideTab from './NoteEngagementGuideTab';
 import { 
   getAllStories, saveAllStories, isStoryPublished, generateVeoPrompt, 
   generateVeo15sPrompt, generateVeo30sPrompts,
@@ -878,6 +879,31 @@ export default function StoryStudioPanel() {
           >
             <ShieldCheck size={16} />
             <span>公式SNS開設キット・画像</span>
+          </button>
+
+          <button
+            onClick={() => {
+              setKitModalTab('engagement');
+              setShowKitModal(true);
+            }}
+            style={{
+              background: 'linear-gradient(135deg, rgba(244, 63, 94, 0.25) 0%, rgba(16, 185, 129, 0.2) 100%)',
+              color: '#fda4af',
+              border: '1px solid rgba(244, 63, 94, 0.45)',
+              padding: '10px 18px',
+              borderRadius: 8,
+              fontSize: 13,
+              fontWeight: 700,
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+              whiteSpace: 'nowrap',
+              transition: 'all 0.2s'
+            }}
+          >
+            <MessageSquare size={16} />
+            <span>💬 スキ・フォロー・コメント対応</span>
           </button>
         </div>
       </div>
@@ -4024,6 +4050,27 @@ export default function StoryStudioPanel() {
                 <ShieldCheck size={16} />
                 <span>🛡️ 公式SNSアカウント開設キット・画像アセット</span>
               </button>
+
+              <button
+                onClick={() => setKitModalTab('engagement')}
+                style={{
+                  padding: '12px 20px',
+                  fontSize: 13.5,
+                  fontWeight: 700,
+                  background: 'transparent',
+                  border: 'none',
+                  borderBottom: kitModalTab === 'engagement' ? '3px solid #fda4af' : '3px solid transparent',
+                  color: kitModalTab === 'engagement' ? '#fda4af' : '#94a3b8',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  transition: 'all 0.2s'
+                }}
+              >
+                <MessageSquare size={16} />
+                <span>💬 スキ・フォロー・コメント対応（note中心）</span>
+              </button>
             </div>
 
             {/* モーダルコンテンツ */}
@@ -4457,6 +4504,11 @@ export default function StoryStudioPanel() {
                     </div>
                   </div>
                 </div>
+              )}
+
+              {/* ── タブ3: スキ・フォロー・コメント対応マニュアル＆返信テンプレート ── */}
+              {kitModalTab === 'engagement' && (
+                <NoteEngagementGuideTab copiedKey={copiedKey} copyToClipboard={copyToClipboard} />
               )}
 
             </div>

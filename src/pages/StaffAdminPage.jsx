@@ -179,7 +179,7 @@ export default function StaffAdminPage({ setCurrentRoute, onLoadCustomerModel })
   useEffect(() => {
     const handleUpdate = () => {
       const fresh = getChatRooms();
-      
+
       // 新着メッセージ検知（顧客からの新しいメッセージがあるかチェック）
       let hasNewCustomerMsg = false;
       let newSenderName = '';

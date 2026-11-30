@@ -73,7 +73,7 @@ export const fetchRoomsFromServer = async () => {
   try {
     const res = await fetch(`/api/chat-rooms.php?_t=${Date.now()}`, {
       method: 'GET',
-      headers: { 
+      headers: {
         'Cache-Control': 'no-cache, no-store, must-revalidate',
         'Pragma': 'no-cache'
       }
@@ -100,7 +100,7 @@ export const fetchRoomFromServer = async (roomId) => {
   try {
     const res = await fetch(`/api/chat-rooms.php?roomId=${encodeURIComponent(roomId)}&_t=${Date.now()}`, {
       method: 'GET',
-      headers: { 
+      headers: {
         'Cache-Control': 'no-cache, no-store, must-revalidate',
         'Pragma': 'no-cache'
       }
@@ -268,7 +268,7 @@ export const saveChatRooms = (rooms) => {
 export const getCurrentUserRoomId = () => {
   let roomId = localStorage.getItem(STORAGE_KEY_CURRENT_USER);
   const rooms = getChatRooms();
-  
+
   // 既に自分用のルームが存在する場合はそれを返す（ただしデモルームroom-demo-01は除く）
   if (roomId && roomId !== 'room-demo-01' && rooms.some(r => r.roomId === roomId)) {
     return roomId;
@@ -441,7 +441,7 @@ export const createParseRequest = ({ customerName, email, phone = '', planType, 
         window.dispatchEvent(new CustomEvent('chat_room_merged', { detail: { roomId: result.roomId } }));
       }
     })
-    .catch(() => {});
+    .catch(() => { });
 
   // 1.5秒後に自動的にAIフォトリアルパースをチャットおよび重要ドキュメントスロットに納品！
   setTimeout(() => {
@@ -454,7 +454,7 @@ export const createParseRequest = ({ customerName, email, phone = '', planType, 
     const dateFormatted = `${replyNow.getFullYear()}-${(replyNow.getMonth() + 1).toString().padStart(2, '0')}-${replyNow.getDate().toString().padStart(2, '0')} ${replyTime}`;
 
     targetRoom.status = '提案済';
-    
+
     // パース図スロットに最新パースとして追加
     if (!targetRoom.documents) {
       targetRoom.documents = { perspectives: [], sitePlans: [], sitePhotos: [] };
@@ -629,7 +629,7 @@ export const updateRoomEmail = (roomId, email) => {
         window.dispatchEvent(new CustomEvent('chat_room_merged', { detail: { roomId: result.mergedToRoomId } }));
       }
     })
-    .catch(() => {});
+    .catch(() => { });
 
   return true;
 };
@@ -653,13 +653,13 @@ export const updateRoomStatus = (roomId, status) => {
       roomId,
       status
     })
-  }).catch(() => {});
+  }).catch(() => { });
 };
 
 // スタッフによる3Dモデル・概算見積もりの代理作成＆顧客チャット送付
 export const sendStaffModelProposal = (roomId, modelData, summaryText = '') => {
   const summary = summaryText || `間口 ${modelData?.dimensions?.wFront || 5400}mm × 奥行 ${modelData?.dimensions?.dSide || 5400}mm / ガルバリウム鋼板仕様`;
-  
+
   const text = `【専任スタッフ作成】ご要望・ご相談内容をもとに、木造自由設計ガレージの【3D設計モデル】および【概算お見積もり】を作成いたしました！\n\n仕様概要: ${summary}\n\n以下の「3Dシミュレーターで見る」ボタンを押していただくと、お客様の画面上でそのまま3Dモデルが展開され、視点を自由に動かして内観・外観・概算見積をご確認いただけます。`;
 
   return sendMessageToRoom(roomId, {
