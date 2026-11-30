@@ -3940,6 +3940,10 @@ export default function StoryStudioPanel() {
         </div>
       </div>
 
+      {/* storiesタブの閉じタグ */}
+      </div>
+      )}
+
       {/* 運用マニュアル ＆ アカウント開設キット 統合モーダル */}
       {showKitModal && (
         <div style={{
@@ -4933,10 +4937,6 @@ export default function StoryStudioPanel() {
             </div>
           </div>
         </div>
-      )}
-
-      {/* storiesタブの閉じタグ */}
-      </div>
       )}
 
     </div>
