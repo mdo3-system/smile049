@@ -4,11 +4,11 @@ import { Compass, RotateCw, ZoomIn, ZoomOut, Check, ChevronRight } from 'lucide-
 
 const SPOTS = [
   { id: 'living', name: 'LDK（吹き抜け＆採光）', url: '/assets/saishin/360/living.jpg', desc: '陽光あふれる大空間。杉板木天井と高窓採光。エアコン1台で家中快適。', initialLon: 190 },
-  { id: 'dining', name: 'システムキッチン', url: '/assets/saishin/360/dining.jpg', desc: 'タカラスタンダード高品位ホーローキッチン・IH。リビングと緑を見渡す清潔な家事空間。', initialLon: 160 },
-  { id: 'room1', name: '2F 主寝室（眺望・書斎）', url: '/assets/saishin/360/room1.jpg', desc: '大きな樹脂窓から高台の街並みと青空が広がる、心地よい日差しのプライベート空間。', initialLon: 80 },
-  { id: 'room2', name: '1F セカンド寝室', url: '/assets/saishin/360/room2.jpg', desc: '木天井とスリット高窓を備えた落ち着きの空間。つかず離れずの心地よい距離感。', initialLon: 170 },
-  { id: 'entrance', name: '玄関・ホール', url: '/assets/saishin/360/entrance.jpg', desc: '明るい玄関土間と下駄箱、木製建具が迎えるゆとりあるアプローチ。', initialLon: 250 },
-  { id: 'bath', name: '洗面脱衣・ユニットバス', url: '/assets/saishin/360/bath.jpg', desc: 'タカラスタンダード高品位ホーローバス＆洗面化粧台。配管も全面更新済。', initialLon: 240 },
+  { id: 'dining', name: 'システムキッチン', url: '/assets/saishin/360/dining.jpg', desc: 'タカラスタンダード高品位ホーローキッチン・IH。リビングと緑を見渡す清潔な家事空間。', initialLon: 145 },
+  { id: 'room1', name: '2F 主寝室（眺望・書斎）', url: '/assets/saishin/360/room1.jpg', desc: '大きな樹脂窓から高台の街並みと青空が広がる、心地よい日差しのプライベート空間。', initialLon: 100 },
+  { id: 'room2', name: '1F セカンド寝室', url: '/assets/saishin/360/room2.jpg', desc: '木天井とスリット高窓を備えた落ち着きの空間。つかず離れずの心地よい距離感。', initialLon: 255, initialLat: 12 },
+  { id: 'entrance', name: '玄関・ホール', url: '/assets/saishin/360/entrance.jpg', desc: '明るい玄関土間と下駄箱、木製建具が迎えるゆとりあるアプローチ。', initialLon: 200 },
+  { id: 'bath', name: '洗面脱衣・ユニットバス', url: '/assets/saishin/360/bath.jpg', desc: 'タカラスタンダード高品位ホーローバス＆洗面化粧台。配管も全面更新済。', initialLon: 145 },
 ];
 
 export default function VirtualTour360() {
@@ -64,6 +64,9 @@ export default function VirtualTour360() {
 
     // Renderer
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    if ('outputEncoding' in renderer && THREE.sRGBEncoding) {
+      renderer.outputEncoding = THREE.sRGBEncoding;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
     renderer.domElement.style.width = '100%';
@@ -147,7 +150,7 @@ export default function VirtualTour360() {
     setCurrentSpot(spot);
     if (stateRef.current) {
       stateRef.current.lon = spot.initialLon !== undefined ? spot.initialLon : 0;
-      stateRef.current.lat = 0;
+      stateRef.current.lat = spot.initialLat !== undefined ? spot.initialLat : 0;
     }
     loadTexture(spot.url);
   };
